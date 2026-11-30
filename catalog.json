@@ -442,6 +442,40 @@
       ],
       "season": "Fall 2026",
       "gumroad": "https://pixelbypixelart.gumroad.com/l/first-snowfall"
+    },
+    {
+      "id": "week13",
+      "name": "Winter Lights",
+      "price": 300,
+      "zip": "week13_pack.zip",
+      "scenes": [
+        [
+          "w13_post1_market",
+          "Christmas Market Night"
+        ],
+        [
+          "w13_post2_gingerbread",
+          "Gingerbread House"
+        ],
+        [
+          "w13_post3_skating",
+          "Skating Pond"
+        ],
+        [
+          "w13_post4_rooftops",
+          "Snowy Rooftops"
+        ],
+        [
+          "w13_post5_fox",
+          "Fox at the Window"
+        ],
+        [
+          "w13_post6_reindeer",
+          "Reindeer at Sunset"
+        ]
+      ],
+      "season": "Winter 2026",
+      "gumroad": "https://pixelbypixelart.gumroad.com/l/winter-lights"
     }
   ]
 }
