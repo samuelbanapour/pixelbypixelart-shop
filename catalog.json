@@ -4,20 +4,20 @@
   "threads": "https://www.threads.net/@pixel.by.pixel.art",
   "gumroadStore": "https://pixelbypixelart.gumroad.com/",
   "freebie": {
-    "week": "week5",
-    "scene": "w5_post5_porch",
-    "title": "Pumpkin Porch",
-    "blurb": "Try one before you buy: today's Pumpkin Porch scene, free, full quality, for phone, tablet and desktop."
+    "week": "week10",
+    "scene": "w10_post1_balloons",
+    "title": "Balloons Over the Valley",
+    "blurb": "Try one before you buy: today's Balloons Over the Valley scene, free, full quality, for phone, tablet and desktop."
   },
   "freeSample": {
-    "scene": "w5_post5_porch",
-    "title": "Pumpkin Porch",
+    "scene": "w10_post1_balloons",
+    "title": "Balloons Over the Valley",
     "files": {
-      "phone": "free/pixel.by.pixel.art_pumpkin_porch_phone.png",
-      "tablet": "free/pixel.by.pixel.art_pumpkin_porch_tablet.png",
-      "desktop": "free/pixel.by.pixel.art_pumpkin_porch_desktop.png"
+      "phone": "free/pixel.by.pixel.art_balloons_over_the_valley_phone.png",
+      "tablet": "free/pixel.by.pixel.art_balloons_over_the_valley_tablet.png",
+      "desktop": "free/pixel.by.pixel.art_balloons_over_the_valley_desktop.png"
     },
-    "day": "2026-11-30"
+    "day": "2026-12-01"
   },
   "_notes": "Prices are in cents (300 = $3.00). Optional per-product \"gumroad\": a Gumroad product link shown as an alternate way to buy.",
   "bundle": {
