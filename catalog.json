@@ -4,20 +4,20 @@
   "threads": "https://www.threads.net/@pixel.by.pixel.art",
   "gumroadStore": "https://pixelbypixelart.gumroad.com/",
   "freebie": {
-    "week": "week12",
-    "scene": "w12_post4_sledding",
-    "title": "Sledding Hill",
-    "blurb": "Try one before you buy: today's Sledding Hill scene, free, full quality, for phone, tablet and desktop."
+    "week": "week2",
+    "scene": "w2_post6_lighthouse",
+    "title": "Lighthouse",
+    "blurb": "Try one before you buy: today's Lighthouse scene, free, full quality, for phone, tablet and desktop."
   },
   "freeSample": {
-    "scene": "w12_post4_sledding",
-    "title": "Sledding Hill",
+    "scene": "w2_post6_lighthouse",
+    "title": "Lighthouse",
     "files": {
-      "phone": "free/pixel.by.pixel.art_sledding_hill_phone.png",
-      "tablet": "free/pixel.by.pixel.art_sledding_hill_tablet.png",
-      "desktop": "free/pixel.by.pixel.art_sledding_hill_desktop.png"
+      "phone": "free/pixel.by.pixel.art_lighthouse_phone.png",
+      "tablet": "free/pixel.by.pixel.art_lighthouse_tablet.png",
+      "desktop": "free/pixel.by.pixel.art_lighthouse_desktop.png"
     },
-    "day": "2026-12-04"
+    "day": "2026-12-05"
   },
   "_notes": "Prices are in cents (300 = $3.00). Optional per-product \"gumroad\": a Gumroad product link shown as an alternate way to buy.",
   "bundle": {
