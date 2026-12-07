@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licensing for games, apps and products · Pixel by Pixel Art</title>
+<meta name="description" content="License Pixel by Pixel Art's cozy pixel art scenes for games, apps and products: single scenes, collections, exclusive scenes and custom work. AI-assisted, disclosed.">
+<link rel="canonical" href="https://pixelbypixelart.shop/licensing.html">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --bg:#16102a; --fg:#f2eefc; --muted:#b9b0d6; --accent:#ffd666; --line:#2c2450; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 16px 64px; }
+  h1 { color:var(--accent); font-size:28px; margin:0 0 4px; }
+  h2 { font-size:19px; margin:28px 0 6px; }
+  p, li { color:var(--muted); }
+  a { color:var(--accent); }
+  table { width:100%; border-collapse:collapse; margin:12px 0; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--fg); font-size:14px; }
+  td { color:var(--muted); }
+  td.price { color:var(--accent); font-weight:600; white-space:nowrap; }
+  .note { border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin:18px 0; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p><a href="./">← Back to the shop</a></p>
+  <h1>Licensing</h1>
+  <p>Use our cozy pixel art scenes in your game, app or product. Every scene is a 64×64 pixel piece that scales cleanly to any size, with seasonal collections of six scenes each. Browse them all in the <a href="./">shop</a>.</p>
+
+  <div class="note"><p><b>AI-assisted art, disclosed.</b> Our scenes are made with AI tools; we pick every idea, check every image and prepare it by hand. If your platform asks you to disclose AI-generated content (Steam does), please list these scenes. In the US, AI-assisted images may have limited copyright protection, so an exclusive licence means we stop selling the scene; we can't promise legal ownership beyond that.</p></div>
+
+  <h2>Indie licence (small teams)</h2>
+  <p>For solo developers and teams with under $100,000 in yearly revenue: collection packs with commercial rights are $19 per collection, or $49 for everything. They're coming to itch.io soon; until then, email us and we'll send an invoice.</p>
+
+  <h2>Standard licences</h2>
+  <table>
+    <tr><th>Licence</th><th>What you get</th><th>Price</th></tr>
+    <tr><td>Single scene</td><td>One existing scene for one game, app or project. Not exclusive.</td><td class="price">$25</td></tr>
+    <tr><td>Collection</td><td>All six scenes of one collection for one project. Not exclusive.</td><td class="price">$79</td></tr>
+    <tr><td>Everything</td><td>All current scenes (78 and growing) for one project. Not exclusive.</td><td class="price">$199</td></tr>
+    <tr><td>Exclusive scene</td><td>One scene for your project, removed from our shop and never sold again.</td><td class="price">$150</td></tr>
+    <tr><td>Custom scene</td><td>A new scene made to your brief, commercial licence included.</td><td class="price">from $100</td></tr>
+  </table>
+
+  <h2>What a licence covers</h2>
+  <ul>
+    <li>Use inside one game, app, website or product line, including commercial releases, trailers and store pages.</li>
+    <li>Edits, crops, recolours and animation are fine.</li>
+    <li>Print-on-demand and merchandise: ask us first; it's priced per scene.</li>
+  </ul>
+  <h2>What it doesn't cover</h2>
+  <ul>
+    <li>Reselling or sharing the files themselves, alone or in asset packs.</li>
+    <li>Using the scenes to train AI models.</li>
+    <li>Claiming the scenes as your own original work.</li>
+  </ul>
+
+  <h2>How to get one</h2>
+  <p>Email <a href="mailto:hello@pixelbypixelart.shop?subject=Licensing">hello@pixelbypixelart.shop</a> with the scenes you want (names from the shop) and a line about your project. We reply with an invoice and send full-size files plus a written licence once it's paid.</p>
+</main>
+</body>
+</html>
