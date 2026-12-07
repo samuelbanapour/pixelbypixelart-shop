@@ -25,7 +25,7 @@
     "name": "The Complete Collection",
     "blurb": "Every scene so far, for phone, tablet and desktop, plus the square originals. New collections are added as they come out, and they're included.",
     "price": 800,
-    "was": 3600,
+    "was": 4200,
     "zip": "all_weeks_bundle.zip",
     "covers": [
       "w4_post6_campfire",
@@ -476,6 +476,40 @@
       ],
       "season": "Winter 2026",
       "gumroad": "https://pixelbypixelart.gumroad.com/l/winter-lights"
+    },
+    {
+      "id": "week14",
+      "name": "Holiday Glow",
+      "price": 300,
+      "zip": "week14_pack.zip",
+      "scenes": [
+        [
+          "w14_post1_snowman",
+          "Snowman Morning"
+        ],
+        [
+          "w14_post2_fireplace",
+          "Stockings by the Fire"
+        ],
+        [
+          "w14_post3_treefarm",
+          "Tree Farm Truck"
+        ],
+        [
+          "w14_post4_polarbear",
+          "Polar Bears at Dusk"
+        ],
+        [
+          "w14_post5_postoffice",
+          "Holiday Post Office"
+        ],
+        [
+          "w14_post6_train",
+          "Holiday Night Train"
+        ]
+      ],
+      "season": "Winter 2026",
+      "gumroad": "https://pixelbypixelart.gumroad.com/l/holiday-glow"
     }
   ]
 }
