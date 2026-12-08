@@ -27,6 +27,7 @@
 
 ## Guides
 - [How to set a pixel art wallpaper](https://pixelbypixelart.shop/guides/how-to-set-pixel-art-wallpaper.html): iPhone, Android, iPad, Mac and Windows steps, which size to use, and keeping pixel art crisp
+- [Pixel art wallpaper for phone: winter picks](https://pixelbypixelart.shop/guides/pixel-art-wallpaper-for-phone-winter.html): five winter wallpaper styles, how to size and crop for a phone, and where to find licensed scenes
 
 ## Details
 - Sizes: phone 1280x2780, tablet 2048x2720, desktop 3840x2160 (4K), original square 1080x1080, plus exact sizes for every iPhone (including iPhone 17), iPad, Apple Watch, Mac and monitors up to 6K
