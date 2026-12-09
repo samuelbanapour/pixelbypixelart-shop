@@ -4,20 +4,20 @@
   "threads": "https://www.threads.net/@pixel.by.pixel.art",
   "gumroadStore": "https://pixelbypixelart.gumroad.com/",
   "freebie": {
-    "week": "week10",
-    "scene": "w10_post6_observatory",
-    "title": "Meteor Night Observatory",
-    "blurb": "Try one before you buy: today's Meteor Night Observatory scene, free, full quality, for phone, tablet and desktop."
+    "week": "week7",
+    "scene": "w7_post5_owlvalley",
+    "title": "Owl Valley",
+    "blurb": "Try one before you buy: today's Owl Valley scene, free, full quality, for phone, tablet and desktop."
   },
   "freeSample": {
-    "scene": "w10_post6_observatory",
-    "title": "Meteor Night Observatory",
+    "scene": "w7_post5_owlvalley",
+    "title": "Owl Valley",
     "files": {
-      "phone": "free/pixel.by.pixel.art_meteor_night_observatory_phone.png",
-      "tablet": "free/pixel.by.pixel.art_meteor_night_observatory_tablet.png",
-      "desktop": "free/pixel.by.pixel.art_meteor_night_observatory_desktop.png"
+      "phone": "free/pixel.by.pixel.art_owl_valley_phone.png",
+      "tablet": "free/pixel.by.pixel.art_owl_valley_tablet.png",
+      "desktop": "free/pixel.by.pixel.art_owl_valley_desktop.png"
     },
-    "day": "2026-12-08"
+    "day": "2026-12-09"
   },
   "_notes": "Prices are in cents (300 = $3.00). Optional per-product \"gumroad\": a Gumroad product link shown as an alternate way to buy.",
   "bundle": {
