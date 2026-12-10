@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New-drop emails · Pixel by Pixel Art</title>
+<meta name="description" content="Get an email when a new collection of six pixel art wallpapers drops.">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --bg:#16102a; --fg:#f2eefc; --muted:#b9b0d6; --accent:#ffd666; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,sans-serif; text-align:center; }
+  .wrap { max-width:480px; margin:0 auto; padding:64px 16px; }
+  img { width:96px; height:96px; border-radius:50%; image-rendering:pixelated; }
+  h1 { color:var(--accent); font-size:28px; margin:16px 0 8px; }
+  p { color:var(--muted); }
+  input, button { box-sizing:border-box; width:100%; margin-top:10px; padding:12px; border-radius:8px; font:inherit; }
+  input { border:2px solid var(--muted); background:#fff; color:#16102a; }
+  button { border:0; background:var(--accent); color:var(--bg); font-weight:700; cursor:pointer; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <img src="avatar.png" alt="Pixel by Pixel Art">
+  <h1>Get new-drop emails</h1>
+  <p>Six new pixel scenes every Monday. No spam, unsubscribe any time. Your email is held by Gumroad (<a href="privacy.html">privacy</a>).</p>
+
+  <form id="follow" action="https://gumroad.com/follow_from_embed_form" method="post" target="gumroad-frame">
+    <input type="hidden" name="seller_id" value="6812160791740">
+    <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" required>
+    <button type="submit">Subscribe</button>
+  </form>
+  <p><a href="https://pixelbypixelart.gumroad.com/subscribe">Form not working? Subscribe on Gumroad</a></p>
+
+  <iframe name="gumroad-frame" title="Gumroad signup" hidden></iframe>
+</main>
+<script>
+  // Gumroad receives the form in a hidden frame; then we show our own thank-you page.
+  // The frame is cross-origin, so this can't tell whether Gumroad accepted the address.
+  var form = document.getElementById('follow');
+  var frame = document.querySelector('iframe[name="gumroad-frame"]');
+  var sent = false;
+  function done() { if (sent) { sent = false; location.href = 'thanks.html'; } }
+  form.addEventListener('submit', function () {
+    sent = true;
+    form.querySelector('button').textContent = 'Subscribing…';
+    setTimeout(done, 4000);
+  });
+  frame.addEventListener('load', done);
+</script>
+</body>
+</html>
