@@ -4,20 +4,20 @@
   "threads": "https://www.threads.net/@pixel.by.pixel.art",
   "gumroadStore": "https://pixelbypixelart.gumroad.com/",
   "freebie": {
-    "week": "week13",
-    "scene": "w13_post3_skating",
-    "title": "Skating Pond",
-    "blurb": "Try one before you buy: today's Skating Pond scene, free, full quality, for phone, tablet and desktop."
+    "week": "week3",
+    "scene": "w3_post5_pumpkins",
+    "title": "Pumpkin Patch",
+    "blurb": "Try one before you buy: today's Pumpkin Patch scene, free, full quality, for phone, tablet and desktop."
   },
   "freeSample": {
-    "scene": "w13_post3_skating",
-    "title": "Skating Pond",
+    "scene": "w3_post5_pumpkins",
+    "title": "Pumpkin Patch",
     "files": {
-      "phone": "free/pixel.by.pixel.art_skating_pond_phone.png",
-      "tablet": "free/pixel.by.pixel.art_skating_pond_tablet.png",
-      "desktop": "free/pixel.by.pixel.art_skating_pond_desktop.png"
+      "phone": "free/pixel.by.pixel.art_pumpkin_patch_phone.png",
+      "tablet": "free/pixel.by.pixel.art_pumpkin_patch_tablet.png",
+      "desktop": "free/pixel.by.pixel.art_pumpkin_patch_desktop.png"
     },
-    "day": "2026-12-11"
+    "day": "2026-12-12"
   },
   "_notes": "Prices are in cents (300 = $3.00). Optional per-product \"gumroad\": a Gumroad product link shown as an alternate way to buy.",
   "bundle": {
