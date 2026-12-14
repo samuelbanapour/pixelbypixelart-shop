@@ -25,7 +25,7 @@
     "name": "The Complete Collection",
     "blurb": "Every scene so far, for phone, tablet and desktop, plus the square originals. New collections are added as they come out, and they're included.",
     "price": 800,
-    "was": 4200,
+    "was": 4500,
     "zip": "all_weeks_bundle.zip",
     "covers": [
       "w4_post6_campfire",
@@ -510,6 +510,40 @@
       ],
       "season": "Winter 2026",
       "gumroad": "https://pixelbypixelart.gumroad.com/l/holiday-glow"
+    },
+    {
+      "id": "week15",
+      "name": "Silent Night",
+      "price": 300,
+      "zip": "week15_pack.zip",
+      "scenes": [
+        [
+          "w15_post1_toyshop",
+          "Toy Shop Window"
+        ],
+        [
+          "w15_post2_carolers",
+          "Carolers in the Snow"
+        ],
+        [
+          "w15_post3_sleigh",
+          "Sleigh Across the Moon"
+        ],
+        [
+          "w15_post4_snowglobe",
+          "Snow Globe on the Sill"
+        ],
+        [
+          "w15_post5_chapel",
+          "Snowy Chapel at Sunset"
+        ],
+        [
+          "w15_post6_catwindow",
+          "Cat at the Winter Window"
+        ]
+      ],
+      "season": "Winter 2026",
+      "gumroad": "https://pixelbypixelart.gumroad.com/l/silent-night"
     }
   ]
 }
