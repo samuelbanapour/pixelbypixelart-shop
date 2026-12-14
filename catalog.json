@@ -4,20 +4,20 @@
   "threads": "https://www.threads.net/@pixel.by.pixel.art",
   "gumroadStore": "https://pixelbypixelart.gumroad.com/",
   "freebie": {
-    "week": "week8",
-    "scene": "w8_post2_treehouse",
-    "title": "Treehouse Party",
-    "blurb": "Try one before you buy: today's Treehouse Party scene, free, full quality, for phone, tablet and desktop."
+    "week": "week4",
+    "scene": "w4_post6_campfire",
+    "title": "Campfire",
+    "blurb": "Try one before you buy: today's Campfire scene, free, full quality, for phone, tablet and desktop."
   },
   "freeSample": {
-    "scene": "w8_post2_treehouse",
-    "title": "Treehouse Party",
+    "scene": "w4_post6_campfire",
+    "title": "Campfire",
     "files": {
-      "phone": "free/pixel.by.pixel.art_treehouse_party_phone.png",
-      "tablet": "free/pixel.by.pixel.art_treehouse_party_tablet.png",
-      "desktop": "free/pixel.by.pixel.art_treehouse_party_desktop.png"
+      "phone": "free/pixel.by.pixel.art_campfire_phone.png",
+      "tablet": "free/pixel.by.pixel.art_campfire_tablet.png",
+      "desktop": "free/pixel.by.pixel.art_campfire_desktop.png"
     },
-    "day": "2026-12-13"
+    "day": "2026-12-14"
   },
   "_notes": "Prices are in cents (300 = $3.00). Optional per-product \"gumroad\": a Gumroad product link shown as an alternate way to buy.",
   "bundle": {
