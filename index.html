@@ -107,7 +107,11 @@
   .bundle .fan img:nth-child(2) { transform: translateY(-8px); z-index: 2; }
   .bundle .fan img:nth-child(3) { transform: translateX(78px) rotate(8deg); }
   .bundle, .season { scroll-margin-top: 64px; }
-  .season img { display: block; width: 100%; max-width: 260px; height: auto; margin: 0 auto; border-radius: 12px; }
+  .season-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .season-card { display: flex; flex-direction: column; padding: 16px; border-radius: var(--radius); background: var(--bg-2); border: 2px solid var(--line); }
+  .season-card img { display: block; width: 100%; max-width: 260px; height: auto; margin: 0 auto 12px; border-radius: 12px; }
+  .season-card h3 { margin: 0 0 6px; font-size: 18px; }
+  .season-card p { margin: 0 0 14px; color: var(--muted); flex: 1; }
   .season-link { grid-column: 1 / -1; margin: 0; text-align: center; font-size: 14px; }
   .season-link a { color: var(--cyan); }
   .badge { display: inline-block; font-size: 12px; padding: 3px 8px; background: var(--yellow); color: #2a1a00;
@@ -844,7 +848,7 @@
       <a href="#free">Free today</a>
       <a href="#collections">Collections</a>
       <a href="#bundle">Complete set</a>
-      <a href="#season">Season bundle</a>
+      <a href="#season">Season bundles</a>
       <a href="#faq">FAQ</a>
     </div>
     <a class="cta" href="#subscribe">Subscribe</a>
@@ -861,14 +865,27 @@
 
   <section class="bundle" id="bundle" aria-labelledby="bundle-title"></section>
 
-  <section class="bundle season" id="season" aria-labelledby="season-title">
-    <img src="previews/season_bundle.png" alt="Cozy Season Bundle cover: three phone wallpapers, 30 wallpapers in 5 packs" width="260" height="260" loading="lazy">
-    <div>
-      <h2 id="season-title">Cozy Season Bundle</h2>
-      <p>Five packs, 30 scenes: First Frost, First Snowfall, Winter Lights, Holiday Glow and Silent Night, for phone, tablet and desktop.</p>
-      <div class="buyrow">
-        <span class="price">$5</span><span class="was">$15</span>
-        <a class="btn" href="https://store.pixelbypixelart.shop/b/CuNhy">Get the 5 packs</a>
+  <section class="season" id="season" aria-labelledby="season-title">
+    <h2 id="season-title" class="section-title pixel">Season bundles</h2>
+    <p class="section-sub">One season in one download, for phone, tablet and desktop.</p>
+    <div class="season-grid">
+      <div class="season-card">
+        <img src="previews/season_winter.png" alt="Winter 2026 bundle cover: three phone wallpapers" width="260" height="260" loading="lazy">
+        <h3>Winter 2026</h3>
+        <p>18 scenes: Winter Lights, Holiday Glow and Silent Night.</p>
+        <div class="buyrow"><span class="price">$4</span><span class="was">$9</span><a class="btn" href="https://store.pixelbypixelart.shop/b/3ywvd">Get winter</a></div>
+      </div>
+      <div class="season-card">
+        <img src="previews/season_fall.png" alt="Fall 2026 bundle cover: three phone wallpapers" width="260" height="260" loading="lazy">
+        <h3>Fall 2026</h3>
+        <p>60 scenes: ten packs, Cozy Season to First Snowfall.</p>
+        <div class="buyrow"><span class="price">$7</span><span class="was">$30</span><a class="btn" href="https://store.pixelbypixelart.shop/b/Tp70c">Get fall</a></div>
+      </div>
+      <div class="season-card">
+        <img src="previews/season_summer.png" alt="Summer 2026 bundle cover: three phone wallpapers" width="260" height="260" loading="lazy">
+        <h3>Summer 2026</h3>
+        <p>12 scenes: Night Classics and Far Horizons.</p>
+        <div class="buyrow"><span class="price">$4</span><span class="was">$6</span><a class="btn" href="https://store.pixelbypixelart.shop/b/nqaOX">Get summer</a></div>
       </div>
     </div>
   </section>
@@ -979,7 +996,7 @@
           <span class="pay">Phone, tablet & desktop · card or PayPal · future collections included</span>
         </div>
       </div>
-      <p class="season-link">Only want autumn to Christmas? <a href="#season">See the Cozy Season Bundle: 30 scenes, $5</a></p>`;
+      <p class="season-link">Only want one season? <a href="#season">See the season bundles, from $4</a></p>`;
 
     const DEVICES = [["phone", "Phone"], ["tablet", "Tablet"], ["desktop", "Desktop"]];
     const tiles = (p, dev) => p.scenes.map(([file, title]) => `
