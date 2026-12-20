@@ -25,7 +25,7 @@
     "name": "The Complete Collection",
     "blurb": "Every scene so far, for phone, tablet and desktop, plus the square originals. New collections are added as they come out, and they're included.",
     "price": 800,
-    "was": 4500,
+    "was": 4800,
     "zip": "all_weeks_bundle.zip",
     "covers": [
       "w4_post6_campfire",
@@ -544,6 +544,40 @@
       ],
       "season": "Winter 2026",
       "gumroad": "https://pixelbypixelart.gumroad.com/l/silent-night"
+    },
+    {
+      "id": "week16",
+      "name": "Midwinter Magic",
+      "price": 300,
+      "zip": "week16_pack.zip",
+      "scenes": [
+        [
+          "w16_post1_workshop",
+          "Santa's Workshop"
+        ],
+        [
+          "w16_post2_penguins",
+          "Penguins Trim the Tree"
+        ],
+        [
+          "w16_post3_puppy",
+          "Christmas Morning Puppy"
+        ],
+        [
+          "w16_post4_ramen",
+          "Ramen Stall in the Snow"
+        ],
+        [
+          "w16_post5_otters",
+          "Otters Holding Paws"
+        ],
+        [
+          "w16_post6_huskies",
+          "Husky Sled Run"
+        ]
+      ],
+      "season": "Winter 2026",
+      "gumroad": "https://pixelbypixelart.gumroad.com/l/midwinter-magic"
     }
   ]
 }
