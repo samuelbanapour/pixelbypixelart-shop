@@ -4,20 +4,20 @@
   "threads": "https://www.threads.net/@pixel.by.pixel.art",
   "gumroadStore": "https://pixelbypixelart.gumroad.com/",
   "freebie": {
-    "week": "week4",
-    "scene": "w4_post2_windmill",
-    "title": "Windmill Harvest",
-    "blurb": "Try one before you buy: today's Windmill Harvest scene, free, full quality, for phone, tablet and desktop."
+    "week": "week15",
+    "scene": "w15_post6_catwindow",
+    "title": "Cat at the Winter Window",
+    "blurb": "Try one before you buy: today's Cat at the Winter Window scene, free, full quality, for phone, tablet and desktop."
   },
   "freeSample": {
-    "scene": "w4_post2_windmill",
-    "title": "Windmill Harvest",
+    "scene": "w15_post6_catwindow",
+    "title": "Cat at the Winter Window",
     "files": {
-      "phone": "free/pixel.by.pixel.art_windmill_harvest_phone.png",
-      "tablet": "free/pixel.by.pixel.art_windmill_harvest_tablet.png",
-      "desktop": "free/pixel.by.pixel.art_windmill_harvest_desktop.png"
+      "phone": "free/pixel.by.pixel.art_cat_at_the_winter_window_phone.png",
+      "tablet": "free/pixel.by.pixel.art_cat_at_the_winter_window_tablet.png",
+      "desktop": "free/pixel.by.pixel.art_cat_at_the_winter_window_desktop.png"
     },
-    "day": "2026-12-20"
+    "day": "2026-12-21"
   },
   "_notes": "Prices are in cents (300 = $3.00). Optional per-product \"gumroad\": a Gumroad product link shown as an alternate way to buy.",
   "bundle": {
