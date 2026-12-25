@@ -225,7 +225,7 @@
   .free p { margin: 0 0 14px; color: var(--muted); }
   .free .dl { display: flex; flex-wrap: wrap; gap: 10px; }
   .free .dl .btn { max-width: 100%; white-space: normal; text-align: center; }
-  .free .upsell { margin: 16px 0 10px; color: var(--text); }
+  .free .upsell { margin: 18px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); }
   .free .upsell a { color: var(--yellow); }
   .free-mail { margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
   .free-mail label { display: block; margin: 0 0 8px; color: var(--text); }
@@ -240,11 +240,10 @@
   .btn.ghost { background: var(--bg-2); color: var(--text);
                box-shadow: 4px 4px 0 var(--shadow), inset 0 0 0 2px var(--cyan); font-size: 13px; padding: 10px 14px; }
   /* today's free wallpaper: first thing on the page */
-  .free { border: 3px solid var(--cyan); background: linear-gradient(135deg, #143a4a, var(--bg-2) 70%);
-          box-shadow: 0 0 0 4px #5adce622, 0 0 36px #5adce640; }
-  .free .thumb, .free .thumb img { width: 170px; }
-  .free .tag { display: inline-block; margin: 0 0 10px; padding: 4px 10px; background: var(--cyan); color: #06232a; font-size: 13px; }
-  .free h2 { font-size: clamp(24px, 6vw, 34px); line-height: 1.15; }
+  .free { border: 1px solid #5adce666; background: var(--bg-2); }
+  .free .thumb, .free .thumb img { width: 150px; }
+  .free .tag { display: inline-block; margin: 0 0 6px; color: var(--cyan); font-size: 13px; }
+  .free h2 { font-size: clamp(22px, 5vw, 28px); line-height: 1.15; color: var(--text); }
   .free .get { margin: 0 0 8px; color: var(--text); font-weight: 700; }
   @media (min-width: 720px) { .free { grid-template-columns: 200px 1fr; padding: 28px 32px; align-items: start; } }
   @media (max-width: 719px) {                       /* phones: picture beside the title, buttons on the first screen */
@@ -271,7 +270,7 @@
   .nav .links::-webkit-scrollbar { display: none; }
   .nav .links a { color: var(--muted); text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
   .nav .links a:hover, .nav .links a:focus-visible { color: var(--text); background: var(--bg-2); }
-  .nav .links a[href$="#free"] { color: var(--cyan); font-weight: 700; box-shadow: inset 0 0 0 1px var(--cyan); }
+  .nav .links a[href$="#free"] { color: var(--cyan); }
   .nav .cta { flex: none; color: #2a1a00; background: var(--yellow); text-decoration: none; font-size: 14px;
               font-weight: 600; padding: 6px 12px; border-radius: 8px; white-space: nowrap; }
   @media (max-width: 560px) { .nav .brand span { display: none; } .nav .wrap { gap: 8px; } .nav .links a { padding: 6px 7px; } }
@@ -1207,7 +1206,7 @@
       const upsell = home ? `
           <p class="upsell">Like it? It's one of the six scenes in <a href="#${esc(home.id)}">${esc(home.name)}</a>.
             Get the whole set for ${fmt(home.price)}, or all ${S.packs.length * 6} scenes for ${fmt(S.bundle.price)}.</p>
-          <div class="dl">${buy(home, `Get all 6 · ${fmt(home.price)}`)}</div>` : "";
+          <div class="dl">${buy(home, `Get all 6 · ${fmt(home.price)}`).replace('class="btn"', 'class="btn ghost"')}</div>` : "";
       free.innerHTML = `
         <button class="thumb" type="button" aria-label="Try ${esc(f.title)} on a screen">
           <img src="${CFG ? `previews/${esc(f.scene)}_phone.png` : `free/thumb.png?${encodeURIComponent(f.scene)}`}" alt="${esc(f.title)} wallpaper" width="170">
@@ -1218,8 +1217,8 @@
           <p>Today's free wallpaper, full quality, for phone, tablet and desktop. No email needed.
             Tomorrow morning a different scene takes its place.</p>
           <p class="get">Download it free for:</p>
-          <div class="dl">${links}</div>${upsell}
-          ${mailForm("free-mail-email", "<strong>Want 3 more, free?</strong> Add your name and email for three bonus scenes that aren't in any pack.", true)}
+          <div class="dl">${links}</div>
+          ${mailForm("free-mail-email", "<strong>Want 3 more, free?</strong> Add your name and email for three bonus scenes that aren't in any pack.", true)}${upsell}
         </div>`;
       wireMail(free.querySelector(".free-mail"));
       free.querySelector(".thumb").addEventListener("click", () => openViewer(f.scene, f.title, "phone"));
