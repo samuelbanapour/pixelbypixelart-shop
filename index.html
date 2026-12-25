@@ -227,6 +227,14 @@
   .free .dl .btn { max-width: 100%; white-space: normal; text-align: center; }
   .free .upsell { margin: 16px 0 10px; color: var(--text); }
   .free .upsell a { color: var(--yellow); }
+  .free-mail { margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+  .free-mail label { display: block; margin: 0 0 8px; color: var(--text); }
+  .free-mail .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .free-mail input[type=email] { flex: 1 1 200px; min-width: 0; padding: 10px 12px; font: inherit; font-size: 16px; color: var(--text);
+                                 background: var(--bg-2); border: 2px solid var(--line); border-radius: 8px; }
+  .free-mail input[type=email]:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+  .free-mail .note { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+  .free-mail .note a { color: var(--yellow); }
   .btn.ghost { background: var(--bg-2); color: var(--text);
                box-shadow: 4px 4px 0 var(--shadow), inset 0 0 0 2px var(--cyan); font-size: 13px; padding: 10px 14px; }
   @media (min-width: 720px) { .free { grid-template-columns: 130px 1fr; padding: 22px 28px; } }
@@ -1124,10 +1132,36 @@
         </button>
         <div>
           <h2 id="free-title" class="pixel">Free today only</h2>
-          <p>Today it's ${esc(f.title)}, full quality, for phone, tablet and desktop. No email, no checkout.
+          <p>Today it's ${esc(f.title)}, full quality, for phone, tablet and desktop. No email needed, no checkout.
             Tomorrow morning a different scene takes its place.</p>
           <div class="dl">${links}</div>${upsell}
+          <form class="free-mail" action="https://gumroad.com/follow_from_embed_form" method="post" target="free-mail-frame">
+            <label for="free-mail-email">Want new scenes too? Get an email when each Monday's collection drops.</label>
+            <input type="hidden" name="seller_id" value="6812160791740">
+            <div class="row">
+              <input id="free-mail-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+              <button class="btn" type="submit">Email me</button>
+            </div>
+            <p class="note" role="status">Optional, and you can unsubscribe any time. Your email is held by Gumroad (<a href="privacy.html">privacy</a>).</p>
+            <iframe name="free-mail-frame" title="Gumroad signup" hidden></iframe>
+          </form>
         </div>`;
+      // Gumroad takes the form in a hidden frame. It's cross-origin, so we can't see whether the address was accepted.
+      const mail = free.querySelector(".free-mail");
+      let sending = false;
+      const mailDone = () => {
+        if (!sending) return;
+        sending = false; mail.reset();
+        mail.querySelector("button").disabled = false;
+        mail.querySelector("button").textContent = "Email me";
+        mail.querySelector(".note").innerHTML = `Sent! Check your inbox in case Gumroad asks you to confirm. Nothing there? <a href="https://pixelbypixelart.gumroad.com/subscribe">Subscribe on Gumroad</a>.`;
+      };
+      mail.addEventListener("submit", () => {
+        sending = true;
+        setTimeout(() => { mail.querySelector("button").disabled = true; mail.querySelector("button").textContent = "Sending…"; });
+        setTimeout(mailDone, 6000);
+      });
+      mail.querySelector("iframe").addEventListener("load", mailDone);
       free.querySelector(".thumb").addEventListener("click", () => openViewer(f.scene, f.title, "phone"));
       free.hidden = false;
     }
@@ -1200,5 +1234,6 @@
 
   boot();
 </script>
+<script src="/count.js" defer></script>
 </body>
 </html>
