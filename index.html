@@ -239,7 +239,26 @@
   .free-mail .note a { color: var(--yellow); }
   .btn.ghost { background: var(--bg-2); color: var(--text);
                box-shadow: 4px 4px 0 var(--shadow), inset 0 0 0 2px var(--cyan); font-size: 13px; padding: 10px 14px; }
-  @media (min-width: 720px) { .free { grid-template-columns: 130px 1fr; padding: 22px 28px; } }
+  /* today's free wallpaper: first thing on the page */
+  .free { border: 3px solid var(--cyan); background: linear-gradient(135deg, #143a4a, var(--bg-2) 70%);
+          box-shadow: 0 0 0 4px #5adce622, 0 0 36px #5adce640; }
+  .free .thumb, .free .thumb img { width: 170px; }
+  .free .tag { display: inline-block; margin: 0 0 10px; padding: 4px 10px; background: var(--cyan); color: #06232a; font-size: 13px; }
+  .free h2 { font-size: clamp(24px, 6vw, 34px); line-height: 1.15; }
+  .free .get { margin: 0 0 8px; color: var(--text); font-weight: 700; }
+  @media (min-width: 720px) { .free { grid-template-columns: 200px 1fr; padding: 28px 32px; align-items: start; } }
+  @media (max-width: 719px) {                       /* phones: picture beside the title, buttons on the first screen */
+    header { padding-top: 18px; }
+    .logo { width: 60px; height: 60px; }
+    h1 { margin-top: 12px; }
+    .handle, .ai-note { margin-top: 8px; }
+    .free { display: block; margin-top: 16px; padding: 16px; }
+    .free .thumb { float: left; margin: 0 14px 12px 0; }
+    .free .thumb, .free .thumb img { width: 96px; }
+    .free p { margin-bottom: 10px; }
+    .free .get { clear: both; margin-bottom: 8px; }
+    .free .dl .btn.yellow { flex: 1 1 auto; padding: 12px 10px; }
+  }
 
   /* navbar */
   .nav { position: sticky; top: 0; z-index: 6; background: #100c24ee; backdrop-filter: blur(8px);
@@ -252,6 +271,7 @@
   .nav .links::-webkit-scrollbar { display: none; }
   .nav .links a { color: var(--muted); text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
   .nav .links a:hover, .nav .links a:focus-visible { color: var(--text); background: var(--bg-2); }
+  .nav .links a[href$="#free"] { color: var(--cyan); font-weight: 700; box-shadow: inset 0 0 0 1px var(--cyan); }
   .nav .cta { flex: none; color: #2a1a00; background: var(--yellow); text-decoration: none; font-size: 14px;
               font-weight: 600; padding: 6px 12px; border-radius: 8px; white-space: nowrap; }
   @media (max-width: 560px) { .nav .brand span { display: none; } .nav .wrap { gap: 8px; } .nav .links a { padding: 6px 7px; } }
@@ -925,9 +945,9 @@
     <span class="ai-note">✦ <span><b>AI-assisted pixel art</b> · every scene picked, checked and prepared by us</span></span>
   </header>
 
-  <section class="bundle" id="bundle" aria-labelledby="bundle-title"></section>
-
   <section class="free" id="free" aria-labelledby="free-title" hidden></section>
+
+  <section class="bundle" id="bundle" aria-labelledby="bundle-title"></section>
 
   <section class="season" id="season" aria-labelledby="season-title">
     <h2 id="season-title" class="section-title pixel">Season bundles</h2>
@@ -1179,7 +1199,7 @@
     if (f && (CFG || f.files)) {
       const free = document.getElementById("free");
       const links = ["phone", "tablet", "desktop"].map(d =>
-        `<a class="btn ghost" href="${CFG ? `/api/free/${d}` : esc(f.files[d])}" download>${d[0].toUpperCase() + d.slice(1)}</a>`).join("");
+        `<a class="btn yellow" href="${CFG ? `/api/free/${d}` : esc(f.files[d])}" download>${d[0].toUpperCase() + d.slice(1)}</a>`).join("");
       // the pack this scene comes from, so the free download can point at the rest of its set
       const home = S.packs.find(p => p.scenes.some(([file]) => file === f.scene));
       const upsell = home ? `
@@ -1188,12 +1208,14 @@
           <div class="dl">${buy(home, `Get all 6 · ${fmt(home.price)}`)}</div>` : "";
       free.innerHTML = `
         <button class="thumb" type="button" aria-label="Try ${esc(f.title)} on a screen">
-          <img src="${CFG ? `previews/${esc(f.scene)}_phone.png` : `free/thumb.png?${encodeURIComponent(f.scene)}`}" alt="${esc(f.title)} wallpaper" width="110">
+          <img src="${CFG ? `previews/${esc(f.scene)}_phone.png` : `free/thumb.png?${encodeURIComponent(f.scene)}`}" alt="${esc(f.title)} wallpaper" width="170">
         </button>
         <div>
-          <h2 id="free-title" class="pixel">Free today only</h2>
-          <p>Today it's ${esc(f.title)}, full quality, for phone, tablet and desktop. No email needed.
+          <span class="tag pixel">Free today only</span>
+          <h2 id="free-title">${esc(f.title)}</h2>
+          <p>Today's free wallpaper, full quality, for phone, tablet and desktop. No email needed.
             Tomorrow morning a different scene takes its place.</p>
+          <p class="get">Download it free for:</p>
           <div class="dl">${links}</div>${upsell}
           ${mailForm("free-mail-email", "<strong>Want 3 more, free?</strong> Add your name and email for three bonus scenes that aren't in any pack.", true)}
         </div>`;
