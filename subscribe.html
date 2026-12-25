@@ -23,9 +23,10 @@
 <main class="wrap">
   <img src="avatar.png" alt="Pixel by Pixel Art">
   <h1>Get new-drop emails</h1>
-  <p>Six new pixel scenes every Monday. No spam, unsubscribe any time. Your email is held by Kit (<a href="privacy.html">privacy</a>).</p>
+  <p>Join with your name and email and get three bonus scenes that aren't in any pack. After that it's one short email a week at most, when a new set drops. Unsubscribe any time. Your details are held by Kit (<a href="privacy.html">privacy</a>).</p>
 
   <form id="follow" action="https://app.kit.com/forms/10381325/subscriptions" method="post">
+    <input type="text" name="fields[first_name]" placeholder="First name" aria-label="First name" autocomplete="given-name" maxlength="60" required>
     <input type="email" name="email_address" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
     <button type="submit">Subscribe</button>
   </form>
@@ -43,7 +44,7 @@
         if (d.status === 'quarantined' && d.url) { location.href = d.url; return; }
         if (d.status !== 'success') throw new Error();
         form.reset();
-        note.textContent = 'Almost done! Check your inbox and tap the link to confirm.';
+        note.textContent = 'Almost done! Check your inbox and tap the link to confirm. Your 3 bonus scenes open right after.';
       })
       .catch(function () { note.textContent = "That didn't work. Please check the address and try again."; })
       .then(function () { btn.disabled = false; btn.textContent = 'Subscribe'; });

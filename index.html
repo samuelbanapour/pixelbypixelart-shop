@@ -230,9 +230,11 @@
   .free-mail { margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
   .free-mail label { display: block; margin: 0 0 8px; color: var(--text); }
   .free-mail .row { display: flex; flex-wrap: wrap; gap: 10px; }
-  .free-mail input[type=email] { flex: 1 1 200px; min-width: 0; padding: 10px 12px; font: inherit; font-size: 16px; color: var(--text);
+  .free-mail .bonus { display: flex; gap: 8px; margin: 0 0 12px; }
+  .free-mail .bonus img { width: 64px; height: auto; image-rendering: pixelated; border-radius: 8px; border: 2px solid var(--line); }
+  .free-mail input { flex: 1 1 200px; min-width: 0; padding: 10px 12px; font: inherit; font-size: 16px; color: var(--text);
                                  background: var(--bg-2); border: 2px solid var(--line); border-radius: 8px; }
-  .free-mail input[type=email]:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+  .free-mail input:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
   .free-mail .note { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
   .free-mail .note a { color: var(--yellow); }
   .btn.ghost { background: var(--bg-2); color: var(--text);
@@ -267,6 +269,21 @@
   /* demo / test mode banner */
   .modebar { position: sticky; top: 0; z-index: 5; text-align: center; font-size: 13px; padding: 7px 12px;
              background: var(--yellow); color: #2a1a00; }
+
+  /* after a free download: the rest of that scene's set, and the email signup */
+  dialog.checkout.offer { width: min(520px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+                 overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 20px 20px 14px; }
+  dialog.checkout.offer .close { top: 10px; right: 12px; }
+  .offer .co-kicker { padding-right: 44px; }
+  .offer .co-what { margin-bottom: 12px; }
+  .offer .free-mail .btn { flex: 1 1 100%; }
+  .offer .free-mail input[type=text] { flex-basis: 120px; }
+  .offer .set { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 0 0 16px; }
+  .offer .set img { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 7px; border: 2px solid var(--line); }
+  .offer .set img.got { border-color: var(--cyan); }
+  .offer .free-mail label { font-size: 15px; }
+  .offer .later { display: block; margin: 12px auto 0; padding: 8px 12px; background: none; border: 0; font: inherit;
+                  font-size: 14px; color: var(--muted); text-decoration: underline; cursor: pointer; }
 
   /* checkout panel */
   dialog.checkout { width: min(420px, calc(100vw - 32px)); max-width: none; overflow: visible;
@@ -976,6 +993,8 @@
   </div>
 </dialog>
 
+<dialog id="offer" class="checkout offer" aria-labelledby="offer-title" data-count-page="/free-offer"></dialog>
+
 <dialog id="checkout" class="checkout" aria-labelledby="co-title">
   <button class="btn close" type="button" aria-label="Close checkout">✕</button>
   <p class="co-kicker pixel">Checkout</p>
@@ -1114,6 +1133,38 @@
         : d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
     }
 
+    // ---- email signup form (Kit), used by the free wallpaper box and the after-download offer
+    const bonus = [["aurora_fox", "Aurora Fox"], ["floating_islands_at_night", "Floating Islands at Night"], ["snowy_castle", "Snowy Castle"]];
+    const mailForm = (id, label, pictures) => `
+          <form class="free-mail" action="https://app.kit.com/forms/10381325/subscriptions" method="post">
+            <label for="${id}">${label}</label>${pictures ? `
+            <div class="bonus">${bonus.map(([file, title]) => `<img src="bonus/${file}_preview.png" alt="${title}" title="${title}" width="256" height="556" loading="lazy">`).join("")}</div>` : ""}
+            <div class="row">
+              <input type="text" name="fields[first_name]" placeholder="First name" aria-label="First name" autocomplete="given-name" maxlength="60" required>
+              <input id="${id}" type="email" name="email_address" placeholder="Your email address" autocomplete="email" required>
+              <button class="btn" type="submit">Get my 3 bonus scenes</button>
+            </div>
+            <p class="note" role="status">You'll also get one short email a week at most, when a new set drops. Unsubscribe any time (<a href="privacy.html">privacy</a>).</p>
+          </form>`;
+    function wireMail(mail) {
+      mail.addEventListener("submit", async e => {
+      e.preventDefault();
+      const btn = mail.querySelector("button"), note = mail.querySelector(".note");
+      btn.disabled = true; btn.textContent = "Sending…";
+      try {
+        const r = await fetch(mail.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(mail) });
+        const d = await r.json();
+        if (d.status === "quarantined" && d.url) { location.href = d.url; return; }   // Kit wants a quick human check
+        if (!r.ok || d.status !== "success") throw new Error();
+        mail.reset();
+        note.textContent = "Almost done! Check your inbox and tap the link to confirm. Your 3 bonus scenes open right after.";
+      } catch {
+        note.textContent = "That didn't work. Please check the address and try again.";
+      }
+      btn.disabled = false; btn.textContent = "Get my 3 bonus scenes";
+      });
+    }
+
     // ---- free sample: one image per device, from the store server or from free/ on a static host
     const f = CFG ? S.freebie : S.freeSample;
     if (f && (CFG || f.files)) {
@@ -1132,37 +1183,42 @@
         </button>
         <div>
           <h2 id="free-title" class="pixel">Free today only</h2>
-          <p>Today it's ${esc(f.title)}, full quality, for phone, tablet and desktop. No email needed, no checkout.
+          <p>Today it's ${esc(f.title)}, full quality, for phone, tablet and desktop. No email needed.
             Tomorrow morning a different scene takes its place.</p>
           <div class="dl">${links}</div>${upsell}
-          <form class="free-mail" action="https://app.kit.com/forms/10381325/subscriptions" method="post">
-            <label for="free-mail-email">Want new scenes too? Get an email when each Monday's collection drops.</label>
-            <div class="row">
-              <input id="free-mail-email" type="email" name="email_address" placeholder="Your email address" autocomplete="email" required>
-              <button class="btn" type="submit">Email me</button>
-            </div>
-            <p class="note" role="status">Optional: one short email a week at most. Unsubscribe any time (<a href="privacy.html">privacy</a>).</p>
-          </form>
+          ${mailForm("free-mail-email", "<strong>Want 3 more, free?</strong> Add your name and email for three bonus scenes that aren't in any pack.", true)}
         </div>`;
-      const mail = free.querySelector(".free-mail");
-      mail.addEventListener("submit", async e => {
-        e.preventDefault();
-        const btn = mail.querySelector("button"), note = mail.querySelector(".note");
-        btn.disabled = true; btn.textContent = "Sending…";
-        try {
-          const r = await fetch(mail.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(mail) });
-          const d = await r.json();
-          if (d.status === "quarantined" && d.url) { location.href = d.url; return; }   // Kit wants a quick human check
-          if (!r.ok || d.status !== "success") throw new Error();
-          mail.reset();
-          note.textContent = "Almost done! Check your inbox and tap the link to confirm.";
-        } catch {
-          note.textContent = "That didn't work. Please check the address and try again.";
-        }
-        btn.disabled = false; btn.textContent = "Email me";
-      });
+      wireMail(free.querySelector(".free-mail"));
       free.querySelector(".thumb").addEventListener("click", () => openViewer(f.scene, f.title, "phone"));
       free.hidden = false;
+
+      // ---- first free download on this page: show the rest of the set (nothing is stored on the visitor's device)
+      const offer = document.getElementById("offer");
+      if (home) {
+        offer.innerHTML = `
+          <button class="btn close" type="button" aria-label="Close">✕</button>
+          <p class="co-kicker pixel">Your download is starting</p>
+          <h2 id="offer-title">Want the other five?</h2>
+          <p class="co-what">${esc(f.title)} is one of six scenes in ${esc(home.name)}. Each one comes sized for phone, tablet and desktop.</p>
+          <div class="set">${home.scenes.map(([file, title]) =>
+            `<img src="previews/${esc(file)}_phone.png" alt="${esc(title)}" title="${esc(title)}" width="256" height="556" loading="lazy"${file === f.scene ? ' class="got"' : ""}>`).join("")}</div>
+          <div class="co-methods">
+            ${buy(home, `Get all 6 · ${fmt(home.price)}`)}
+            ${buy(S.bundle, `Get all ${S.packs.length * 6} scenes · ${fmt(S.bundle.price)}`).replace('class="btn"', 'class="btn yellow"')}
+          </div>
+          ${mailForm("offer-email", "<strong>Or get 3 bonus scenes, free.</strong> Add your name and email. They aren't sold in any pack.")}
+          <button class="later" type="button">No thanks, just the free one</button>`;
+        wireMail(offer.querySelector(".free-mail"));
+        offer.addEventListener("click", e => {
+          if (e.target === offer || e.target.closest(".close, .later, [data-buy]")) offer.close();
+        });
+        let shown = false;
+        free.addEventListener("click", e => {
+          if (shown || !e.target.closest("a[download]")) return;
+          shown = true;
+          setTimeout(() => { if (!document.querySelector("dialog[open]")) offer.showModal(); }, 900);   // let the download start first
+        });
+      }
     }
 
     document.addEventListener("click", e => {

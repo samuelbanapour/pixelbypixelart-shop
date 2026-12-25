@@ -12,8 +12,10 @@
   } catch (e) {}
   if (inside) source = "shop";
 
-  function count(event) {
-    var body = JSON.stringify({ event: event, page: page, source: source });
+  // el: what was clicked. Inside a [data-count-page] box, that name is counted instead of the page.
+  function count(event, el) {
+    var box = el && el.closest("[data-count-page]");
+    var body = JSON.stringify({ event: event, page: box ? box.getAttribute("data-count-page") : page, source: source });
     try { if (navigator.sendBeacon && navigator.sendBeacon(URL_, body)) return; } catch (e) {}
     fetch(URL_, { method: "POST", body: body, keepalive: true }).catch(function () {});
   }
@@ -24,10 +26,10 @@
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a, [data-buy]");
     if (!a) return;
-    if (a.hasAttribute("data-buy") || /gumroad\.com\/l\//.test(a.href || "")) count("buy");
+    if (a.hasAttribute("data-buy") || /gumroad\.com\/l\//.test(a.href || "")) count("buy", a);
     else if (a.hasAttribute("download")) count("free");
   });
   document.addEventListener("submit", function (e) {
-    if (/kit\.com\/forms/.test(e.target.action || "")) count("signup");
+    if (/kit\.com\/forms/.test(e.target.action || "")) count("signup", e.target);
   });
 })();

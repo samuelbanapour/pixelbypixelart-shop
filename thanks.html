@@ -10,7 +10,12 @@
   :root { --bg:#16102a; --fg:#f2eefc; --muted:#b9b0d6; --accent:#ffd666; }
   body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,sans-serif; text-align:center; }
   .wrap { max-width:560px; margin:0 auto; padding:64px 16px; }
-  img { width:96px; height:96px; border-radius:50%; image-rendering:pixelated; }
+  .avatar { width:96px; height:96px; border-radius:50%; image-rendering:pixelated; }
+  .bonus { list-style:none; margin:28px 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:20px; }
+  .bonus img { width:130px; height:auto; image-rendering:pixelated; border-radius:14px; border:3px solid #3a2f5c; }
+  .bonus h2 { font-size:16px; margin:8px 0 4px; }
+  .bonus p { margin:0; }
+  .bonus a { display:inline-block; padding:6px 8px; color:var(--accent); }
   h1 { color:var(--accent); font-size:28px; margin:16px 0 8px; }
   p { color:var(--muted); }
   .btn { display:inline-block; margin-top:20px; padding:12px 22px; border-radius:8px; background:var(--accent); color:var(--bg); font-weight:700; text-decoration:none; }
@@ -18,12 +23,30 @@
 </head>
 <body>
 <main class="wrap">
-  <img src="avatar.png" alt="Pixel by Pixel Art">
+  <img class="avatar" src="avatar.png" alt="Pixel by Pixel Art">
   <h1>You're in, thank you!</h1>
-  <p>A new set of six pixel scenes drops every Monday.</p>
-  <p>Today's free wallpaper is waiting for you, and it changes every morning.</p>
+  <p>Here are your three bonus scenes. They aren't sold in any pack. Pick your screen size:</p>
+  <ul class="bonus">
+    <li>
+      <img src="bonus/aurora_fox_preview.png" alt="Aurora Fox" width="256" height="556">
+      <h2>Aurora Fox</h2>
+      <p><a href="bonus/pixel.by.pixel.art_bonus_aurora_fox_phone.png" download>Phone</a> <a href="bonus/pixel.by.pixel.art_bonus_aurora_fox_tablet.png" download>Tablet</a> <a href="bonus/pixel.by.pixel.art_bonus_aurora_fox_desktop.png" download>Desktop</a></p>
+    </li>
+    <li>
+      <img src="bonus/floating_islands_at_night_preview.png" alt="Floating Islands at Night" width="256" height="556">
+      <h2>Floating Islands at Night</h2>
+      <p><a href="bonus/pixel.by.pixel.art_bonus_floating_islands_at_night_phone.png" download>Phone</a> <a href="bonus/pixel.by.pixel.art_bonus_floating_islands_at_night_tablet.png" download>Tablet</a> <a href="bonus/pixel.by.pixel.art_bonus_floating_islands_at_night_desktop.png" download>Desktop</a></p>
+    </li>
+    <li>
+      <img src="bonus/snowy_castle_preview.png" alt="Snowy Castle" width="256" height="556">
+      <h2>Snowy Castle</h2>
+      <p><a href="bonus/pixel.by.pixel.art_bonus_snowy_castle_phone.png" download>Phone</a> <a href="bonus/pixel.by.pixel.art_bonus_snowy_castle_tablet.png" download>Tablet</a> <a href="bonus/pixel.by.pixel.art_bonus_snowy_castle_desktop.png" download>Desktop</a></p>
+    </li>
+  </ul>
+  <p>A new set of six drops every Monday, and I'll email you when it does.</p>
+  <p>Today's free wallpaper changes every morning, so grab that one too.</p>
   <a class="btn" href="./#free">Get today's free wallpaper</a>
-  <p>Like it? Every free one comes from a set of six that go together. <a href="./#collections" style="color:#ffd666">See the sets, $3 each</a>.</p>
+  <p>Like it? Each daily free one comes from a set of six that go together. <a href="./#collections" style="color:#ffd666">See the sets, $3 each</a>.</p>
 </main>
 <script src="/count.js" defer></script>
 </body>
