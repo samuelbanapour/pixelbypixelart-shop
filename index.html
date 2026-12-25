@@ -1076,6 +1076,10 @@
         ? `<a class="btn" href="${esc(item.gumroad)}?wanted=true">${label}</a>`   // straight to Gumroad checkout, same tab
         : `<span class="btn soon" aria-disabled="true">Coming soon</span>`;
 
+    // counts and totals come from catalog.json, so they are right as soon as a new pack is added
+    const word = n => ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] || String(n);
+    const total = S.packs.reduce((n, p) => n + p.scenes.length, 0);
+    const separately = S.packs.reduce((n, p) => n + p.price, 0);      // every pack bought one by one
     const b = S.bundle;
     document.getElementById("bundle").innerHTML = `
       <div class="fan">${b.covers.map(c => `<img src="previews/${esc(c)}_phone.png" alt="" width="112">`).join("")}</div>
@@ -1084,8 +1088,8 @@
         <h2 id="bundle-title">${esc(b.name)}</h2>
         <p>${esc(b.blurb)}</p>
         <div class="buyrow">
-          <span class="price">${fmt(b.price)}</span>${b.was ? `<span class="was">${fmt(b.was)}</span>` : ""}
-          ${buy(b, `Get all ${S.packs.length * 6}`)}
+          <span class="price">${fmt(b.price)}</span>${separately > b.price ? `<span class="was">${fmt(separately)}</span>` : ""}
+          ${buy(b, `Get all ${total}`)}
           <span class="pay">Phone, tablet & desktop · card or PayPal · future collections included · if a file doesn't work, we'll fix it or refund you</span>
         </div>
       </div>
@@ -1105,7 +1109,7 @@
     const packHtml = ([p, i]) => `
       <article class="pack" id="${esc(p.id)}">
         <div class="pack-head">
-          <div><h3>${esc(p.name)}</h3><div class="meta">6 scenes · phone, tablet & desktop + square originals</div></div>
+          <div><h3>${esc(p.name)}</h3><div class="meta">${p.scenes.length} scenes · phone, tablet & desktop + square originals</div></div>
           <div class="buyrow"><span class="price">${fmt(p.price)}</span>${buy(p, "Buy pack")}</div>
         </div>
         <div class="devices" role="group" aria-label="Preview device">
@@ -1179,7 +1183,7 @@
             <div class="row">
               <input type="text" name="fields[first_name]" placeholder="First name" aria-label="First name" autocomplete="given-name" maxlength="60" required>
               <input id="${id}" type="email" name="email_address" placeholder="Your email address" autocomplete="email" required>
-              <button class="btn" type="submit">Get my 3 bonus scenes</button>
+              <button class="btn" type="submit">Get my ${bonus.length} bonus scenes</button>
             </div>
             <p class="note" role="status">You'll also get one short email a week at most, when a new set drops. Every email lets you switch to twice or once a month, or unsubscribe (<a href="privacy.html">privacy</a>).</p>
           </form>`;
@@ -1194,11 +1198,11 @@
         if (d.status === "quarantined" && d.url) { location.href = d.url; return; }   // Kit wants a quick human check
         if (!r.ok || d.status !== "success") throw new Error();
         mail.reset();
-        note.textContent = "Almost done! Check your inbox and tap the link to confirm. Your 3 bonus scenes open right after.";
+        note.textContent = `Almost done! Check your inbox and tap the link to confirm. Your ${bonus.length} bonus scenes open right after.`;
       } catch {
         note.textContent = "That didn't work. Please check the address and try again.";
       }
-      btn.disabled = false; btn.textContent = "Get my 3 bonus scenes";
+      btn.disabled = false; btn.textContent = `Get my ${bonus.length} bonus scenes`;
       });
     }
 
@@ -1211,9 +1215,9 @@
       // the pack this scene comes from, so the free download can point at the rest of its set
       const home = S.packs.find(p => p.scenes.some(([file]) => file === f.scene));
       const upsell = home ? `
-          <p class="upsell">Like it? It's one of the six scenes in <a href="#${esc(home.id)}">${esc(home.name)}</a>.
-            Get the whole set for ${fmt(home.price)}, or all ${S.packs.length * 6} scenes for ${fmt(S.bundle.price)}.</p>
-          <div class="dl">${buy(home, `Get all 6 · ${fmt(home.price)}`).replace('class="btn"', 'class="btn ghost"')}</div>` : "";
+          <p class="upsell">Like it? It's one of the ${word(home.scenes.length)} scenes in <a href="#${esc(home.id)}">${esc(home.name)}</a>.
+            Get the whole set for ${fmt(home.price)}, or all ${total} scenes for ${fmt(S.bundle.price)}.</p>
+          <div class="dl">${buy(home, `Get all ${home.scenes.length} · ${fmt(home.price)}`).replace('class="btn"', 'class="btn ghost"')}</div>` : "";
       free.innerHTML = `
         <button class="thumb" type="button" aria-label="Try ${esc(f.title)} on a screen">
           <img src="${CFG ? `previews/${esc(f.scene)}_phone.png` : `free/thumb.png?${encodeURIComponent(f.scene)}`}" alt="${esc(f.title)} wallpaper" width="170">
@@ -1225,7 +1229,7 @@
             Tomorrow morning a different scene takes its place.</p>
           <p class="get">Download it free for:</p>
           <div class="dl">${links}</div>
-          ${mailForm("free-mail-email", "<strong>Want 3 more, free?</strong> Add your name and email for three bonus scenes that aren't in any pack.", true)}${upsell}
+          ${mailForm("free-mail-email", `<strong>Want ${bonus.length} more, free?</strong> Add your name and email for ${word(bonus.length)} bonus scenes that aren't in any pack.`, true)}${upsell}
         </div>`;
       wireMail(free.querySelector(".free-mail"));
       free.querySelector(".thumb").addEventListener("click", () => openViewer(f.scene, f.title, "phone"));
@@ -1237,15 +1241,15 @@
         offer.innerHTML = `
           <button class="btn close" type="button" aria-label="Close">✕</button>
           <p class="co-kicker pixel">Your download is starting</p>
-          <h2 id="offer-title">Want 3 more, free?</h2>
-          ${mailForm("offer-email", "Add your name and email for three bonus scenes that aren't in any pack.", true)}
-          <h3 class="rest">Or get the other five</h3>
-          <p class="co-what">${esc(f.title)} is one of six scenes in ${esc(home.name)}. Each one comes sized for phone, tablet and desktop.</p>
+          <h2 id="offer-title">Want ${bonus.length} more, free?</h2>
+          ${mailForm("offer-email", `Add your name and email for ${word(bonus.length)} bonus scenes that aren't in any pack.`, true)}
+          <h3 class="rest">Or get the other ${word(home.scenes.length - 1)}</h3>
+          <p class="co-what">${esc(f.title)} is one of ${word(home.scenes.length)} scenes in ${esc(home.name)}. Each one comes sized for phone, tablet and desktop.</p>
           <div class="set">${home.scenes.map(([file, title]) =>
             `<img src="previews/${esc(file)}_phone.png" alt="${esc(title)}" title="${esc(title)}" width="256" height="556" loading="lazy"${file === f.scene ? ' class="got"' : ""}>`).join("")}</div>
           <div class="co-methods">
-            ${buy(home, `Get all 6 · ${fmt(home.price)}`)}
-            ${buy(S.bundle, `Get all ${S.packs.length * 6} scenes · ${fmt(S.bundle.price)}`).replace('class="btn"', 'class="btn yellow"')}
+            ${buy(home, `Get all ${home.scenes.length} · ${fmt(home.price)}`)}
+            ${buy(S.bundle, `Get all ${total} scenes · ${fmt(S.bundle.price)}`).replace('class="btn"', 'class="btn yellow"')}
           </div>
           <button class="later" type="button">No thanks, just the free one</button>
           <p class="tip">Enjoying the free ones? You can also <a href="https://ko-fi.com/pixelbypixelart" target="_blank" rel="noopener" style="white-space:nowrap">leave a tip on Ko-fi ☕</a></p>`;
@@ -1285,7 +1289,7 @@
     co.querySelector(".co-price").textContent = fmt(p.price);
     co.querySelector(".co-what").textContent = p.bundle
       ? `Every scene from all ${S.packs.length} collections for phone, tablet and desktop, plus every future collection, delivered to the same library link.`
-      : "6 scenes for phone, tablet and desktop, plus the square originals.";
+      : `${p.scenes.length} scenes for phone, tablet and desktop, plus the square originals.`;
     co.querySelector(".co-card").hidden = !CFG.stripeKey;
     co.querySelector(".co-demo").hidden = CFG.mode !== "demo";
     const g = co.querySelector(".co-gumroad");
