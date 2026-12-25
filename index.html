@@ -306,6 +306,8 @@
   .offer .set img { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 7px; border: 2px solid var(--line); }
   .offer .set img.got { border-color: var(--cyan); }
   .offer .free-mail label { font-size: 15px; }
+  .offer .free-mail { margin-top: 0; padding-top: 0; border-top: 0; }                      /* free part leads the popup */
+  .offer .rest { margin: 18px 0 6px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 18px; }
   .offer .tip { margin: 10px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
   .offer .tip a { color: var(--yellow); }
   .offer .later { display: block; margin: 12px auto 0; padding: 8px 12px; background: none; border: 0; font: inherit;
@@ -1235,7 +1237,9 @@
         offer.innerHTML = `
           <button class="btn close" type="button" aria-label="Close">✕</button>
           <p class="co-kicker pixel">Your download is starting</p>
-          <h2 id="offer-title">Want the other five?</h2>
+          <h2 id="offer-title">Want 3 more, free?</h2>
+          ${mailForm("offer-email", "Add your name and email for three bonus scenes that aren't in any pack.", true)}
+          <h3 class="rest">Or get the other five</h3>
           <p class="co-what">${esc(f.title)} is one of six scenes in ${esc(home.name)}. Each one comes sized for phone, tablet and desktop.</p>
           <div class="set">${home.scenes.map(([file, title]) =>
             `<img src="previews/${esc(file)}_phone.png" alt="${esc(title)}" title="${esc(title)}" width="256" height="556" loading="lazy"${file === f.scene ? ' class="got"' : ""}>`).join("")}</div>
@@ -1243,7 +1247,6 @@
             ${buy(home, `Get all 6 · ${fmt(home.price)}`)}
             ${buy(S.bundle, `Get all ${S.packs.length * 6} scenes · ${fmt(S.bundle.price)}`).replace('class="btn"', 'class="btn yellow"')}
           </div>
-          ${mailForm("offer-email", "<strong>Or get 3 bonus scenes, free.</strong> Add your name and email. They aren't sold in any pack.")}
           <button class="later" type="button">No thanks, just the free one</button>
           <p class="tip">Enjoying the free ones? You can also <a href="https://ko-fi.com/pixelbypixelart" target="_blank" rel="noopener" style="white-space:nowrap">leave a tip on Ko-fi ☕</a></p>`;
         wireMail(offer.querySelector(".free-mail"));
