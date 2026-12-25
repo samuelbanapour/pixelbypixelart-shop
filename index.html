@@ -1135,15 +1135,13 @@
           <p>Today it's ${esc(f.title)}, full quality, for phone, tablet and desktop. No email needed, no checkout.
             Tomorrow morning a different scene takes its place.</p>
           <div class="dl">${links}</div>${upsell}
-          <form class="free-mail" action="https://103d80e5.sibforms.com/serve/MUIFAKqFl1MLJBPSga2matmnJ3M1ozSIOIoOQ0_Mw7seDzZ8tHMjIFAvgNAe9zbmfh07k-_svkTqZCHX6EJlYy-TCZEK7vjeF2J3B4uUo2m0QgKAG8g-GSvsxsQ0g0yBoj1y_Jt3MRi5NtWe4VxeIv3EXMQCmSWJxtQv1c9GSK3QRgu7pd2t_KNHlZ0jRPxSV0x4FENyAkMBFiDVzQ==" method="post">
+          <form class="free-mail" action="https://app.kit.com/forms/10381325/subscriptions" method="post">
             <label for="free-mail-email">Want new scenes too? Get an email when each Monday's collection drops.</label>
             <div class="row">
-              <input id="free-mail-email" type="email" name="EMAIL" placeholder="Your email address" autocomplete="email" required>
+              <input id="free-mail-email" type="email" name="email_address" placeholder="Your email address" autocomplete="email" required>
               <button class="btn" type="submit">Email me</button>
             </div>
-            <input type="text" name="email_address_check" value="" hidden tabindex="-1" autocomplete="off">
-            <input type="hidden" name="locale" value="en">
-            <p class="note" role="status">Optional: one short email a week at most, plus a few welcome tips. Unsubscribe any time (<a href="privacy.html">privacy</a>).</p>
+            <p class="note" role="status">Optional: one short email a week at most. Unsubscribe any time (<a href="privacy.html">privacy</a>).</p>
           </form>
         </div>`;
       const mail = free.querySelector(".free-mail");
@@ -1152,9 +1150,10 @@
         const btn = mail.querySelector("button"), note = mail.querySelector(".note");
         btn.disabled = true; btn.textContent = "Sending…";
         try {
-          const r = await fetch(mail.action + "?isAjax=1", { method: "POST", body: new FormData(mail) });
+          const r = await fetch(mail.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(mail) });
           const d = await r.json();
-          if (!r.ok || !d.success) throw new Error();
+          if (d.status === "quarantined" && d.url) { location.href = d.url; return; }   // Kit wants a quick human check
+          if (!r.ok || d.status !== "success") throw new Error();
           mail.reset();
           note.textContent = "Almost done! Check your inbox and tap the link to confirm.";
         } catch {

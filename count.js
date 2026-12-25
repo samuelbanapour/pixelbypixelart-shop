@@ -28,6 +28,6 @@
     else if (a.hasAttribute("download")) count("free");
   });
   document.addEventListener("submit", function (e) {
-    if (/sibforms\.com\/serve/.test(e.target.action || "")) count("signup");
+    if (/kit\.com\/forms/.test(e.target.action || "")) count("signup");
   });
 })();

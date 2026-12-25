@@ -23,12 +23,10 @@
 <main class="wrap">
   <img src="avatar.png" alt="Pixel by Pixel Art">
   <h1>Get new-drop emails</h1>
-  <p>Six new pixel scenes every Monday. No spam, unsubscribe any time. You also get a few welcome tips (<a href="privacy.html">privacy</a>).</p>
+  <p>Six new pixel scenes every Monday. No spam, unsubscribe any time. Your email is held by Kit (<a href="privacy.html">privacy</a>).</p>
 
-  <form id="follow" action="https://103d80e5.sibforms.com/serve/MUIFAKqFl1MLJBPSga2matmnJ3M1ozSIOIoOQ0_Mw7seDzZ8tHMjIFAvgNAe9zbmfh07k-_svkTqZCHX6EJlYy-TCZEK7vjeF2J3B4uUo2m0QgKAG8g-GSvsxsQ0g0yBoj1y_Jt3MRi5NtWe4VxeIv3EXMQCmSWJxtQv1c9GSK3QRgu7pd2t_KNHlZ0jRPxSV0x4FENyAkMBFiDVzQ==" method="post">
-    <input type="email" name="EMAIL" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
-    <input type="text" name="email_address_check" value="" hidden tabindex="-1" autocomplete="off">
-    <input type="hidden" name="locale" value="en">
+  <form id="follow" action="https://app.kit.com/forms/10381325/subscriptions" method="post">
+    <input type="email" name="email_address" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
     <button type="submit">Subscribe</button>
   </form>
   <p id="follow-note" role="status"></p>
@@ -39,10 +37,11 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     btn.disabled = true; btn.textContent = 'Subscribing…';
-    fetch(form.action + '?isAjax=1', { method: 'POST', body: new FormData(form) })
+    fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (!d.success) throw new Error();
+        if (d.status === 'quarantined' && d.url) { location.href = d.url; return; }
+        if (d.status !== 'success') throw new Error();
         form.reset();
         note.textContent = 'Almost done! Check your inbox and tap the link to confirm.';
       })
