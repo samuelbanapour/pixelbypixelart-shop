@@ -4,20 +4,20 @@
   "threads": "https://www.threads.net/@pixel.by.pixel.art",
   "gumroadStore": "https://pixelbypixelart.gumroad.com/",
   "freebie": {
-    "week": "week10",
-    "scene": "w10_post4_chestnuts",
-    "title": "Chestnut Cart at Night",
-    "blurb": "Try one before you buy: today's Chestnut Cart at Night scene, free, full quality, for phone, tablet and desktop."
+    "week": "week11",
+    "scene": "w11_post3_canal",
+    "title": "Canal at Dusk",
+    "blurb": "Try one before you buy: today's Canal at Dusk scene, free, full quality, for phone, tablet and desktop."
   },
   "freeSample": {
-    "scene": "w10_post4_chestnuts",
-    "title": "Chestnut Cart at Night",
+    "scene": "w11_post3_canal",
+    "title": "Canal at Dusk",
     "files": {
-      "phone": "free/pixel.by.pixel.art_chestnut_cart_at_night_phone.png",
-      "tablet": "free/pixel.by.pixel.art_chestnut_cart_at_night_tablet.png",
-      "desktop": "free/pixel.by.pixel.art_chestnut_cart_at_night_desktop.png"
+      "phone": "free/pixel.by.pixel.art_canal_at_dusk_phone.png",
+      "tablet": "free/pixel.by.pixel.art_canal_at_dusk_tablet.png",
+      "desktop": "free/pixel.by.pixel.art_canal_at_dusk_desktop.png"
     },
-    "day": "2026-12-26"
+    "day": "2026-12-27"
   },
   "_notes": "Prices are in cents (300 = $3.00). Optional per-product \"gumroad\": a Gumroad product link shown as an alternate way to buy.",
   "bundle": {
