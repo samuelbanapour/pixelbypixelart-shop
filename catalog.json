@@ -25,7 +25,7 @@
     "name": "The Complete Collection",
     "blurb": "Every scene so far, for phone, tablet and desktop, plus the square originals. New collections are added as they come out, and they're included.",
     "price": 800,
-    "was": 4800,
+    "was": 5100,
     "zip": "all_weeks_bundle.zip",
     "covers": [
       "w4_post6_campfire",
@@ -578,6 +578,40 @@
       ],
       "season": "Winter 2026",
       "gumroad": "https://pixelbypixelart.gumroad.com/l/midwinter-magic"
+    },
+    {
+      "id": "week17",
+      "name": "Midnight Sparkle",
+      "price": 300,
+      "zip": "week17_pack.zip",
+      "scenes": [
+        [
+          "w17_post1_fireworks",
+          "Rooftop Cats at Midnight"
+        ],
+        [
+          "w17_post2_clocktower",
+          "Mice at the Clock Tower"
+        ],
+        [
+          "w17_post3_bunny",
+          "Party Popper Bunny"
+        ],
+        [
+          "w17_post4_sparklers",
+          "Sparkler Heart"
+        ],
+        [
+          "w17_post5_cranes",
+          "First Sunrise Cranes"
+        ],
+        [
+          "w17_post6_plunge",
+          "Corgi Polar Plunge"
+        ]
+      ],
+      "season": "Winter 2026",
+      "gumroad": "https://pixelbypixelart.gumroad.com/l/midnight-sparkle"
     }
   ]
 }
