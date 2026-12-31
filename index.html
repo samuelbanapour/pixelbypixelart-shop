@@ -1210,6 +1210,7 @@
             <label for="${id}">${label}</label>${pictures ? `
             <div class="bonus">${bonus.map(([file, title]) => `<img src="bonus/${file}_preview.png" alt="${title}" title="${title}" width="256" height="556" loading="lazy">`).join("")}</div>` : ""}
             <div class="row">
+              <input type="hidden" name="fields[time_zone]" value="${Intl.DateTimeFormat().resolvedOptions().timeZone || ""}">
               <input type="text" name="fields[first_name]" placeholder="First name" aria-label="First name" autocomplete="given-name" maxlength="60" required>
               <input id="${id}" type="email" name="email_address" placeholder="Your email address" autocomplete="email" required>
               <button class="btn" type="submit">Get my ${bonus.length} bonus scenes</button>
