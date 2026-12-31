@@ -2,7 +2,7 @@
 // Only daily totals are kept.
 (function () {
   if (!/(^|\.)pixelbypixelart\.shop$/.test(location.hostname)) return;
-  var URL_ = "https://pixel-shop-counter.samuel-banapour100.workers.dev/";
+  var URL_ = "/day-tally";   // our own domain; Render passes it to the counter (Redirects/Rewrites)
   var page = location.pathname.replace(/index\.html$/, "");
   var source = "direct", inside = false;
   try {
