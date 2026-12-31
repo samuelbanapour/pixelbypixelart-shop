@@ -4,20 +4,20 @@
   "threads": "https://www.threads.net/@pixel.by.pixel.art",
   "gumroadStore": "https://pixelbypixelart.gumroad.com/",
   "freebie": {
-    "week": "week13",
-    "scene": "w13_post5_fox",
-    "title": "Fox at the Window",
-    "blurb": "Try one before you buy: today's Fox at the Window scene, free, full quality, for phone, tablet and desktop."
+    "week": "week2",
+    "scene": "w2_post1_aurora",
+    "title": "Aurora",
+    "blurb": "Try one before you buy: today's Aurora scene, free, full quality, for phone, tablet and desktop."
   },
   "freeSample": {
-    "scene": "w13_post5_fox",
-    "title": "Fox at the Window",
+    "scene": "w2_post1_aurora",
+    "title": "Aurora",
     "files": {
-      "phone": "free/pixel.by.pixel.art_fox_at_the_window_phone.png",
-      "tablet": "free/pixel.by.pixel.art_fox_at_the_window_tablet.png",
-      "desktop": "free/pixel.by.pixel.art_fox_at_the_window_desktop.png"
+      "phone": "free/pixel.by.pixel.art_aurora_phone.png",
+      "tablet": "free/pixel.by.pixel.art_aurora_tablet.png",
+      "desktop": "free/pixel.by.pixel.art_aurora_desktop.png"
     },
-    "day": "2026-12-30"
+    "day": "2026-12-31"
   },
   "_notes": "Prices are in cents (300 = $3.00). Optional per-product \"gumroad\": a Gumroad product link shown as an alternate way to buy.",
   "bundle": {
