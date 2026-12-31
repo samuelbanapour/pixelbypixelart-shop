@@ -1,7 +1,7 @@
 // Cookie-free visitor counter: sends the page, and the site a visitor came from, to our own counter.
-// Only daily totals are kept. Browsers that send Global Privacy Control are not counted.
+// Only daily totals are kept.
 (function () {
-  if (navigator.globalPrivacyControl || !/(^|\.)pixelbypixelart\.shop$/.test(location.hostname)) return;
+  if (!/(^|\.)pixelbypixelart\.shop$/.test(location.hostname)) return;
   var URL_ = "https://pixel-shop-counter.samuel-banapour100.workers.dev/";
   var page = location.pathname.replace(/index\.html$/, "");
   var source = "direct", inside = false;
